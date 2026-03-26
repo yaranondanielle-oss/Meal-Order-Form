@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <!--the form: holds all the inputs-->
+    <form id="Form" onsubmit="return printReceipt()">
+
+        <!--name text input-->
+        <label for="uname">Enter Full Name:</label>
+        <input type="text" id="uname" name="uname"><br><br>
+
+        <!--grade and section text input-->
+        <label for="graSec">Enter Grade and Section:</label>
+        <input type="text" id="graSec" name="graSec"><br><br>
+
+        <!--meal dropdown input(the user selects from the threeoptions)-->
+        <label for="meal">Select a Meal Option:</label>
+            <select id="meal" name="meal">
+                <option value="chicken">Chicken Meal (PHP 75)</option>
+                <option value="pork">Pork Meal (PHP 85)</option>
+                <option value="beef">Beef Meal (PHP 105)</option>
+            </select><br><br>
+
+            <!--number input for quantity(the user selects amount of their selected meal using arrows,
+             also has a minimum of 1 to prevent the user from inputtign 0 or negative numbers)-->
+        <label for="quan">Enter quantity of Meal:</label>
+        <input type="number" id="quan" name="quan" min="1"><br><br>
+
+        <!--client type dropdown input-->
+        <label for="ctype">Client Type</label>
+            <select id="ctype" name="ctype">
+                <option value="student">Student</option>
+                <option value="personnel">Faculty/Staff</option>
+            </select><br><br>
+
+        <!--submit button-->
+        <input type="submit" value="Place Order"><br><br>
+
+        <h2>ORDER SUMMARY</h2><br>
+
+        <!--p tag where the receipt will be printed-->
+        <p id="receipt"></p>
+
+        <script>
+
+            //the main function that will bring together all the values needed for the receipt, and will then replace the "receipt"'s html(when onsubmit is triggered)
+            function printReceipt() {
+
+                //gets the current value from the elements in the html
+                let uname = document.getElementById("uname").value;
+                let graSec = document.getElementById("graSec").value;
+                let meal = document.getElementById("meal").value;
+                let quantity = document.getElementById("quan").value;
+                let custType = document.getElementById("ctype").value;
+
+                //calls the other two functions for the subtotal and discount(disc is to print the amount of money discounted)and total calculation
+                let subtotal = calculateSubtotal(meal, quantity);
+                let discount = calculateDiscount(subtotal, custType);
+                let disc = subtotal*discount;
+                let total = subtotal - (subtotal*discount);                
+
+                //innerhtml to print that compiles all the previous values
+                receipt.innerHTML = "Name: " + uname + "<br>" +
+                                    "Grade & Section: " + graSec + "<br>" +
+                                    "Order: " + meal + "<br>" +
+                                    "Quantity: " + quantity + "<br>" +
+                                    "Subtotal: " + subtotal + "PHP<br>" +
+                                    "Discount: " + disc + "PHP<br>" +
+                                    "Total: " + total + "PHP<br><br><br>" +
+                                    "Thank you for your patronage!"
+                                    ;
+                
+                //prevents reloading
+                return false;
+
+            }
+
+            //evaluates the price of the type of meal and multiplies it by the quantity to get the subtotal
+            function calculateSubtotal(order, quantity) {
+
+                //switch statement that assigns a price to whichever meal type the user chose
+                switch(order) {
+                    case "chicken":
+                        order = 75;
+                        break;
+                    case "pork":
+                        order = 85;
+                        break;
+                    case "beef":
+                        order = 105;
+                        break;
+                    default:
+                        order = "Item not found";
+                }
+
+                //subtotal calculation
+                let subtotal = order*quantity;
+
+                return subtotal;
+
+            }
+
+            //discount calculation
+            function calculateDiscount(total, custType) {
+
+                //if statement that reassigns custType as a 20% discount if the user chose student and no discount if they chose otherwise
+                if (custType=="student") {
+                    custType = 0.2;
+                }
+                else {
+                    custType = 0;
+                }
+
+                return custType;
+
+            }
+
+        </script>
+    
+</body>
+</html>
